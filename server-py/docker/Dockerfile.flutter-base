@@ -1,0 +1,40 @@
+FROM ubuntu:22.04
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    curl git unzip xz-utils zip ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+
+# Flutter SDK (stable channel)
+ARG FLUTTER_VERSION=3.32.4
+RUN git clone --depth 1 --branch ${FLUTTER_VERSION} \
+    https://github.com/flutter/flutter.git /opt/flutter
+
+ENV PATH="/opt/flutter/bin:/opt/flutter/bin/cache/dart-sdk/bin:${PATH}"
+
+# Accept licenses and pre-cache web artifacts for faster first builds
+RUN flutter precache --web \
+    && flutter doctor -v \
+    && dart --version
+
+
+# 🔥 Create sample app and build web (IMPORTANT STEP)
+RUN flutter create /tmp/test_app \
+    && cd /tmp/test_app \
+    && flutter pub get \
+    && flutter build web
+
+# Clean up test app (optional لتخفيف الحجم)
+RUN rm -rf /tmp/test_app
+
+
+# Non-root user for security
+RUN useradd -m -s /bin/bash flutter \
+    && chown -R flutter:flutter /opt/flutter
+
+USER flutter
+WORKDIR /workspace
+
+# Keep container alive (overridden by docker exec commands)
+CMD ["sleep", "infinity"]

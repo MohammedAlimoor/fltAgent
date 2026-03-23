@@ -1,0 +1,40 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(wc -l:*)",
+      "WebFetch(domain:pub.dev)",
+      "WebFetch(domain:github.com)",
+      "Bash(flutter:*)",
+      "Bash(dart --version:*)",
+      "Read(//home/alimoor/.pub-cache/hosted/pub.dev/flutter_eval-0.8.2/**)",
+      "Read(//home/alimoor/.pub-cache/hosted/pub.dev/dart_eval-0.8.4/lib/**)",
+      "Bash(find:*)",
+      "Bash(grep:*)",
+      "Read(//home/alimoor/.pub-cache/hosted/pub.dev/**)",
+      "Bash(npx next build:*)",
+      "Bash(claude --version:*)",
+      "WebFetch(domain:claudelog.com)",
+      "Bash(unset:*)",
+      "Bash(/home/alimoor/.local/bin/claude:*)",
+      "Bash(fuser:*)",
+      "Read(//mnt/storge2/git2/fltAgent/**)",
+      "Bash(dart run:*)",
+      "Read(//snap/flutter/149/**)",
+      "Read(//home/alimoor/snap/flutter/common/flutter/bin/cache/artifacts/engine/linux-x64/**)",
+      "Bash(dart pub global list:*)",
+      "Bash(dart pub global activate:*)",
+      "Bash(export PATH=\"$PATH:$HOME/.pub-cache/bin\")",
+      "Bash(dart_eval:*)",
+      "Read(//mnt/storge2/git2/fltAgent/server/storage/compile_template/**)",
+      "Bash(/tmp/test_regex.go:*)",
+      "Bash(/tmp/test_regex2.go:*)",
+      "Bash(pkill:*)",
+      "Read(//mnt/storge2/git2/fltAgent/server/**)"
+    ],
+    "additionalDirectories": [
+      "/home/alimoor/.claude/plans",
+      "/mnt/storge2/git2/fltAgent/server/internal",
+      "/mnt/storge2/git2/fltAgent/server/storage/compile_template"
+    ]
+  }
+}

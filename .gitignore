@@ -1,0 +1,56 @@
+# ===== Python =====
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.venv/
+venv/
+env/
+*.egg-info/
+dist/
+build/
+*.egg
+
+# ===== Node.js =====
+node_modules/
+.next/
+.next_old/
+out/
+dist/
+*.tsbuildinfo
+
+# ===== Flutter / Dart =====
+**/build/
+**/.dart_tool/
+**/.packages
+**/.pub/
+**/pubspec.lock
+**/*.g.dart
+**/*.freezed.dart
+
+# ===== Environment & Secrets =====
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+credentials.json
+service-account*.json
+firebase-debug.log
+firestore-debug.log
+
+# ===== User Project Data =====
+server-py/data/
+
+# ===== IDE & OS =====
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# ===== Misc =====
+*.log
+=7.0.0
